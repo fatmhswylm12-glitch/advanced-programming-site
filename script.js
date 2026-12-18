@@ -18,6 +18,7 @@ for (const [id, value] of Object.entries(stored)) {
 }
 let labs = stored.$labs && typeof stored.$labs === "object" && !Array.isArray(stored.$labs) ? { ...stored.$labs } : {};
 let last = typeof stored.$last === "string" ? stored.$last : null;
+let theme = stored.$theme === "dark" || stored.$theme === "light" ? stored.$theme : null;
 function persist() {
   const next = { ...stored };
   for (const topic of document.querySelectorAll(".topic")) {
@@ -26,6 +27,7 @@ function persist() {
   }
   next.$last = last;
   next.$labs = labs;
+  if (theme) next.$theme = theme; else delete next.$theme;
   stored = next;
   try {
     localStorage.setItem(KEY, JSON.stringify(next));
@@ -36,6 +38,23 @@ function persistLab(id, value) {
   labs[id] = value;
   persist();
 }
+function applyTheme(nextTheme, save) {
+  const active = nextTheme === "dark" ? "dark" : "light";
+  document.documentElement.dataset.theme = active;
+  document.querySelectorAll("[data-theme-set]").forEach((btn) => {
+    btn.setAttribute("aria-pressed", String(btn.dataset.themeSet === active));
+  });
+  if (save) {
+    theme = active;
+    persist();
+  }
+}
+applyTheme(theme || document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"), false);
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-theme-set]");
+  if (!btn) return;
+  applyTheme(btn.dataset.themeSet, true);
+});
 
 {
 document.documentElement.classList.add("js");
