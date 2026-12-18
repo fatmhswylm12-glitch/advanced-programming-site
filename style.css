@@ -208,3 +208,43 @@ section.lec:nth-of-type(odd) .card{background:var(--con2);border-color:transpare
 @media(max-width:800px){.ed{grid-template-columns:minmax(0,1fr)}}
 
 footer{padding:36px 0 48px;color:var(--mute);font-size:14px}
+
+/* Git lab */
+.gl-zones,.gl-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;direction:ltr}
+.gl-z{border:1.5px solid var(--con);border-radius:4px;padding:10px;background:var(--con2);min-height:170px;text-align:left;min-width:0}
+.gl-z h5{margin:0;font:700 14px "Hanken Grotesk",sans-serif}
+.gl-z .zs{margin:0 0 8px;font-size:12.5px;color:var(--mute);text-align:left}
+.gl-z.flash{animation:glf 1.4s ease-out}
+@keyframes glf{0%{box-shadow:0 0 0 4px var(--y);border-color:var(--y)}100%{box-shadow:0 0 0 0 transparent}}
+.gl-flow{margin:6px 0 10px;font:12.5px "JetBrains Mono",monospace;color:var(--mute);text-align:center}
+.gl-f{margin:0 0 8px}
+.gl-fh{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font:13px "JetBrains Mono",monospace}
+.gl-b{font:600 11px "Hanken Grotesk",sans-serif;padding:1px 7px;border-radius:10px;background:var(--con);color:var(--ink)}
+.gl-b.untracked{background:#6b6b66;color:#fff}.gl-b.modified{background:#d97706;color:#fff}.gl-b.staged{background:#127a45;color:#fff}.gl-b.conflict{background:#c0261b;color:#fff}
+.gl-mini{font:12px "Heebo",sans-serif;padding:1px 8px;min-height:26px;border:1px solid var(--con);border-radius:4px;background:var(--bg);color:var(--ink);cursor:pointer}
+.gl-mini:focus-visible{outline:3px solid var(--y);outline-offset:1px}
+pre.gl-fc{margin:4px 0 0;padding:5px 7px;font-size:11.5px;line-height:1.4;max-height:96px;overflow:auto;border:0;white-space:pre-wrap;word-break:break-word}
+.gl-empty{font-size:12.5px;color:var(--mute);margin:4px 0;direction:rtl;text-align:left}
+.gl-head{font-size:13px;margin:0 0 6px}
+.gl-c{font-size:12.5px;padding:4px 0;border-top:1px solid var(--con);display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.gl-c code{font-size:12px}.gl-m{overflow-wrap:anywhere}
+.gl-c.unpushed code,.gl-c.fresh code{outline:1.5px dashed var(--ink);outline-offset:1px}
+.gl-ref{font:700 10.5px "JetBrains Mono",monospace;padding:1px 6px;border-radius:3px;background:#ffe600;color:#111}
+.gl-ref.o{background:transparent;color:var(--ink);border:1px solid var(--ink)}.gl-ref.h{background:var(--ink);color:var(--bg)}
+.gl-note{font-size:11px;color:var(--mute);direction:rtl}
+.gl-term{background:var(--code);color:#e9e9e4;font:12.5px/1.5 "JetBrains Mono",monospace;direction:ltr;text-align:left;border-radius:4px 4px 0 0;padding:10px 12px;height:280px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+.gl-term .cmd{color:#5fd49a;margin-top:8px}.gl-term .cmd span{color:#9a9a94}
+.gl-term .err{color:#ff7a6e}.gl-term .bob{color:#8fb8ff;margin-top:8px}
+.gl-term .he{direction:rtl;text-align:right;color:#ffe600;font-family:"Heebo",sans-serif;font-size:13.5px;margin:2px 0}
+.gl-in{display:flex;gap:8px;align-items:center;background:var(--code);padding:6px 10px;border-radius:0 0 4px 4px;direction:ltr;border-top:1px solid #333}
+.gl-in span{color:#5fd49a;font:13px "JetBrains Mono",monospace}
+.gl-in input{flex:1;min-width:0;background:transparent;border:0;color:#e9e9e4;font:14px "JetBrains Mono",monospace;padding:8px 0}
+.gl-in .btn{min-height:34px;background:transparent;color:#e9e9e4;border-color:#555}
+.gl-file{margin:12px 0;font-size:14px}.gl-file select{font:13px "JetBrains Mono",monospace;min-height:36px;border:1.5px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);padding:2px 6px}
+.gl-cmds{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.gl-g{border:1px solid var(--con);border-radius:4px;padding:10px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+.gl-g h5{width:100%;margin:0 0 2px;font-size:14px}
+.lab .gl-g .btn{font:12.5px "JetBrains Mono",monospace;direction:ltr;min-height:36px;padding:4px 9px}
+.lab .gl-g .btn[data-gl-bob],.lab .gl-g .btn[data-gl-reset]{font-family:"Heebo",sans-serif;direction:rtl}
+@media(max-width:900px){.gl-zones,.gl-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.gl-flow{display:none}}
+@media(max-width:480px){.gl-zones{grid-template-columns:minmax(0,1fr)}}

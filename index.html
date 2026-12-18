@@ -7,7 +7,7 @@
 <meta name="claude:search" content="מדריך לימוד בעברית לקורס תכנות מתקדם, המסכם ארבע עשרה הרצאות: Git וניהול גרסאות, ניהול פרויקטים, Docker ו-CI/CD, פרונטאנד ב-React עם מעבדת קוד חיה, רשתות ו-Sockets, בקאנד ב-Express, TDD, מיקרו-שירותים, בסיסי נתונים, שחרור גרסאות, Kubernetes, Kafka ו-Observability, וסוכני AI. לשונית לכל הרצאה, סימון התקדמות לכל נושא, כפתור הסבר מפורט עם שאלת בדיקה עצמית, תרשימים ומעבדת קוד חיה. study guide, lecture notes, course summary.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <script>try{const s=JSON.parse(localStorage.getItem("ap-progress-v1")||"{}");const t=s&&s.$theme==="dark"||s&&s.$theme==="light"?s.$theme:(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
@@ -105,7 +105,7 @@
 
 <div class="lh"><div class="num">01</div><div><h2>Git וניהול גרסאות</h2><p class="sub">מהרצאה הראשונה: commits, ענפים, מיזוג וקונפליקטים, מה קורה בתוך .git, ואיך לא לדלוף סודות</p></div></div>
 <div class="lbar"><div class="pbar"><i data-bar="git"></i></div><span data-cnt="git"></span><button type="button" class="btn ghost" data-openall="git">פתח את כל ההסברים</button></div>
-<nav class="lt" aria-label="נושאים בהרצאה"><ol class="ltoc"><li><a href="#git-1" data-j="git-1">1. למה ניהול גרסאות</a></li><li><a href="#git-2" data-j="git-2">2. מחזור החיים של קובץ ו-commit טוב</a></li><li><a href="#git-3" data-j="git-3">3. Push, Pull ו-Fetch</a></li><li><a href="#git-4" data-j="git-4">4. ענפים ומיזוג</a></li><li><a href="#git-5" data-j="git-5">5. קונפליקטים: שלוש דרכים למזג</a></li><li><a href="#git-6" data-j="git-6">6. Feature branches, Worktrees ו-Workflow</a></li><li><a href="#git-7" data-j="git-7">7. מה יש בתוך .git</a></li><li><a href="#git-8" data-j="git-8">8. Git ואבטחה</a></li></ol></nav>
+<nav class="lt" aria-label="נושאים בהרצאה"><ol class="ltoc"><li><a href="#git-1" data-j="git-1">1. למה ניהול גרסאות</a></li><li><a href="#git-2" data-j="git-2">2. מחזור החיים של קובץ ו-commit טוב</a></li><li><a href="#git-3" data-j="git-3">3. Push, Pull ו-Fetch</a></li><li><a href="#git-4" data-j="git-4">4. ענפים ומיזוג</a></li><li><a href="#git-5" data-j="git-5">5. קונפליקטים: שלוש דרכים למזג</a></li><li><a href="#git-6" data-j="git-6">6. Feature branches, Worktrees ו-Workflow</a></li><li><a href="#git-7" data-j="git-7">7. מה יש בתוך .git</a></li><li><a href="#git-8" data-j="git-8">8. Git ואבטחה</a></li><li><a href="#git-9" data-j="git-9">9. מעבדה: לשחק עם Git</a></li></ol></nav>
 <div class="lpre"><div class="map">
 <p class="lbl">ההרצאה בארבעה חלקים</p>
 <div class="row"><div class="n"><b>חלק 1</b><span>commit, push, pull</span></div><div class="ar">←</div><div class="n"><b>חלק 2</b><span>ענפים, מיזוג, PR</span></div><div class="ar">←</div><div class="n"><b>חלק 3</b><span>blob, tree, commit</span></div><div class="ar">←</div><div class="n hl"><b>חלק 4</b><span>.gitignore, סודות</span></div></div>
@@ -301,6 +301,58 @@ const MAX_MB = 250;
 <div class="card"><h4><code>.gitignore</code></h4><ul><li>רשימת תבניות ש-Git <b>לעולם לא יעקוב</b> אחריהן.</li><li>עובד <b>רק על קבצים חדשים</b>; לא רטרואקטיבי.</li><li>הקובץ <code>.gitignore</code> עצמו נכנס ל-commit; הוא לא סוד.</li></ul></div>
 <div class="card"><h4>כלל: לעולם לא לעשות commit לסוד</h4><ul><li>כל מידע רגיש שנכנס ל-commit הופך לחלק מההיסטוריה של Git.</li><li>אף פעם, בשום מצב, לא לעשות commit למידע רגיש.</li><li>החלפה תקופתית של סודות (rotation) ממזערת את הנזק של דליפה.</li></ul></div>
 </div>
+</div></article>
+
+<article class="topic" id="git-9" data-t="git-9">
+<div class="th"><span class="tn">9</span><h3>9. מעבדה: לשחק עם Git</h3>
+<div class="tacts"><button type="button" class="more" aria-expanded="false" aria-controls="d-git-9">הסבר מפורט</button>
+<label class="chk"><input type="checkbox" id="c-git-9" data-t="git-9"><span>סיימתי</span></label></div></div>
+<div class="deep" id="d-git-9" hidden>
+<p class="dl">במילים פשוטות</p><p>כל פקודת Git מזיזה שינוי בין ארבעה מקומות: <b>Working directory</b> (הקבצים שאתם עורכים), <b>Staging area</b> (מה ייכנס ל-commit הבא), <b>Local repo</b> (ה-commits אצלכם) ו-<b>Remote</b> (השרת המשותף). פקודות "קדימה" (add, commit, push) מעבירות שינוי ימינה; פקודות "אחורה" (restore, reset) מחזירות אותו; fetch ו-pull מביאים שינויים מה-Remote.</p>
+<div class="dgrid"><div><p class="dl">דימוי שעוזר לזכור</p><p>טיוטה על השולחן (working), מעטפה סגורה מוכנה למשלוח (staging), תיק המסמכים שלכם (local repo), והארכיון של המשרד (remote).</p></div><div><p class="dl warn-l">טעות נפוצה</p><p>לבלבל בין <code>git restore &lt;file&gt;</code> ל-<code>git restore --staged &lt;file&gt;</code>. הראשון <b>מוחק</b> את השינויים בקובץ; השני רק מוציא אותם מה-staging, והשינוי נשאר.</p></div></div>
+<details class="quiz"><summary>בדקו את עצמכם: עשיתם commit עם הודעה שגויה ועוד לא עשיתם push. איך מתקנים בלי לאבד את השינויים?</summary><p><code>git reset --soft HEAD~1</code>: ה-commit מתבטל והשינויים חוזרים ל-staging. אחר כך <code>git commit -m "הודעה נכונה"</code>.</p></details>
+<details class="quiz"><summary>בדקו את עצמכם: אחרי git fetch, למה הקבצים אצלכם לא השתנו?</summary><p>כי fetch רק מוריד את ה-commits ומעדכן את <code>origin/main</code>. כדי שהם ייכנסו ל-main ולקבצים צריך <code>git merge origin/main</code>, או מראש <code>git pull</code>.</p></details>
+</div>
+<div class="tb">
+<p>כאן רצה גרסה מוקטנת של Git בתוך הדף. לחצו על פקודה או הקלידו אותה בטרמינל, ותראו איך קבצים ו-commits זזים בין ארבעת האזורים. האזור שהשתנה מהבהב בצהוב, ואחרי כל פקודה מופיע הסבר בעברית. זו סימולציה ללימוד, לא Git אמיתי, אבל הפלט בנוי כמו הפלט של Git.</p>
+<div class="lab" id="lab-git">
+<h4>Git: מתיקיית העבודה עד ה-Remote, ובחזרה</h4>
+<p class="hint">רעיונות לתרגול: (1) ✎ ערכו את app.js ← add ← commit ← push. (2) ערכו, add, ואז הוציאו מה-staging עם restore --staged. (3) commit ואז reset --soft HEAD~1. (4) "Bob דוחף", ואז fetch (שימו לב ש-main לא זז) ואחר כך pull. (5) ערכו את app.js ועשו commit, לחצו "Bob דוחף app.js", ואז pull: תקבלו קונפליקט לפתור.</p>
+<div class="gl-zones">
+<div class="gl-z" id="glZw"><h5>Working directory</h5><p class="zs" dir="rtl">הקבצים שאתם עורכים</p><div id="glWork"></div></div>
+<div class="gl-z" id="glZi"><h5>Staging area</h5><p class="zs" dir="rtl">מה ייכנס ל-commit הבא</p><div id="glIdx"></div></div>
+<div class="gl-z" id="glZl"><h5>Local repo</h5><p class="zs" dir="rtl">ה-commits אצלכם</p><div id="glLoc"></div></div>
+<div class="gl-z" id="glZr"><h5>Remote (origin)</h5><p class="zs" dir="rtl">השרת המשותף, למשל GitHub</p><div id="glRem"></div></div>
+</div>
+<div class="gl-flow" aria-hidden="true"><span>git add →</span><span>git commit →</span><span>git push →</span><span>← git fetch / pull</span></div>
+<div class="gl-term" id="glTerm" aria-live="polite"></div>
+<form class="gl-in" id="glForm"><span>$</span><input id="glInput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="git status" aria-label="פקודה לטרמינל"><button class="btn" type="submit">הרץ</button></form>
+<div class="gl-file"><label>הקובץ שהכפתורים יפעלו עליו: <select id="glFile"></select></label></div>
+<div class="gl-cmds">
+<div class="gl-g"><h5>1. לשנות קבצים</h5><button type="button" class="btn" data-glt="edit {f}" title="משנה את הקובץ בתיקיית העבודה"></button><button type="button" class="btn" data-gl-new title="יוצר קובץ חדש (untracked)">touch notes.md</button></div>
+<div class="gl-g"><h5>2. קדימה →</h5><button type="button" class="btn" data-glt="git add {f}" title="Working → Staging"></button><button type="button" class="btn" data-gl="git add ." title="כל הקבצים ל-Staging">git add .</button><button type="button" class="btn" data-gl-commit title="Staging → Local repo">git commit -m "…"</button><button type="button" class="btn" data-gl="git push" title="Local repo → Remote">git push</button></div>
+<div class="gl-g"><h5>3. ← אחורה</h5><button type="button" class="btn" data-glt="git restore --staged {f}" title="Staging → Working (השינוי נשאר)"></button><button type="button" class="btn" data-glt="git restore {f}" title="זורק את השינויים בתיקיית העבודה"></button><button type="button" class="btn" data-gl="git reset --soft HEAD~1" title="מבטל commit, השינויים נשארים ב-Staging">git reset --soft HEAD~1</button><button type="button" class="btn" data-gl="git reset HEAD~1" title="מבטל commit, השינויים חוזרים ל-Working">git reset HEAD~1</button><button type="button" class="btn" data-gl="git reset --hard HEAD~1" title="מבטל commit ומוחק את השינויים">git reset --hard HEAD~1</button><button type="button" class="btn" data-gl="git revert HEAD" title="commit חדש שמבטל את הקודם">git revert HEAD</button></div>
+<div class="gl-g"><h5>4. מה-Remote ←</h5><button type="button" class="btn" data-gl="git fetch" title="Remote → origin/main בלבד">git fetch</button><button type="button" class="btn" data-gl="git merge origin/main" title="origin/main → main ולקבצים">git merge origin/main</button><button type="button" class="btn" data-gl="git pull" title="fetch + merge">git pull</button><button type="button" class="btn" data-glt="git restore --source=origin/main --staged --worktree {f}" title="קובץ אחד מה-Remote ישר ל-Staging"></button></div>
+<div class="gl-g"><h5>5. ענפים</h5><button type="button" class="btn" data-gl="git switch -c feature/x">git switch -c feature/x</button><button type="button" class="btn" data-gl="git switch main">git switch main</button><button type="button" class="btn" data-gl="git merge feature/x">git merge feature/x</button><button type="button" class="btn" data-gl="git push -u origin feature/x">git push -u origin feature/x</button><button type="button" class="btn" data-gl="git branch">git branch</button><button type="button" class="btn" data-gl="git merge --abort">git merge --abort</button></div>
+<div class="gl-g"><h5>6. לראות מה קורה</h5><button type="button" class="btn" data-gl="git status">git status</button><button type="button" class="btn" data-gl="git log --all">git log --all</button><button type="button" class="btn" data-gl="git diff">git diff</button><button type="button" class="btn" data-gl="git diff --staged">git diff --staged</button></div>
+<div class="gl-g"><h5>7. חבר צוות</h5><button type="button" class="btn" data-gl-bob="README.md" title="Bob דוחף שינוי ל-README.md">Bob דוחף README.md</button><button type="button" class="btn" data-gl-bob="app.js" title="Bob משנה את MAX_MB ודוחף">Bob דוחף app.js</button><button type="button" class="btn danger" data-gl-reset>איפוס המעבדה</button></div>
+</div>
+</div>
+<h4>איך עוברים בין האזורים</h4>
+<table class="stack"><thead><tr><th>מאיפה ← לאן</th><th>פקודה</th><th>מה קורה</th></tr></thead><tbody>
+<tr><td>Working ← Staging</td><td><code>git add &lt;file&gt;</code></td><td>השינוי מסומן ל-commit הבא.</td></tr>
+<tr><td>Staging ← Working</td><td><code>git restore --staged &lt;file&gt;</code></td><td>unstage: יוצא מה-staging, והשינוי נשאר בקובץ.</td></tr>
+<tr><td>Working ← (נמחק)</td><td><code>git restore &lt;file&gt;</code></td><td>זורק שינויים שלא נכנסו ל-staging. אי אפשר לשחזר.</td></tr>
+<tr><td>Staging ← Local repo</td><td><code>git commit -m "…"</code></td><td>נוצר commit, והענף זז אליו.</td></tr>
+<tr><td>Local repo ← Staging</td><td><code>git reset --soft HEAD~1</code></td><td>ה-commit מתבטל, השינויים חוזרים ל-staging.</td></tr>
+<tr><td>Local repo ← Working</td><td><code>git reset HEAD~1</code></td><td>ה-commit מתבטל, השינויים חוזרים כ-modified.</td></tr>
+<tr><td>Local repo ← (נמחק)</td><td><code>git reset --hard HEAD~1</code></td><td>ה-commit והשינויים נמחקים. זהירות.</td></tr>
+<tr><td>ביטול commit שכבר נדחף</td><td><code>git revert HEAD</code></td><td>commit חדש שמבטל את הקודם, בלי לשכתב היסטוריה.</td></tr>
+<tr><td>Local repo ← Remote</td><td><code>git push</code></td><td>ה-commits עולים לשרת. נדחה אם ב-remote יש commits שאין אצלכם.</td></tr>
+<tr><td>Remote ← Local repo</td><td><code>git fetch</code></td><td>רק <code>origin/main</code> מתעדכן; main והקבצים לא משתנים.</td></tr>
+<tr><td>Remote ← Local + Working</td><td><code>git pull</code></td><td>fetch + merge: main והקבצים מתעדכנים.</td></tr>
+<tr><td>Remote ← Staging (קובץ אחד)</td><td><code>git fetch</code>, ואז <code>git restore --source=origin/main --staged --worktree &lt;file&gt;</code></td><td>הגרסה של הקובץ מה-remote נכנסת ל-staging ולתיקיית העבודה, בלי למזג את כל הענף. (בצורה הישנה: <code>git checkout origin/main -- &lt;file&gt;</code>)</td></tr>
+</tbody></table>
 </div></article>
 
 <div class="key"><h4>מה חשוב לזכור</h4><ul><li>working directory ← (add) staging ← (commit) local repo ← (push) remote. commit שלא נדחף קיים רק אצלך.</li><li>commit טוב: שינוי לוגי אחד, והודעה שאומרת מה ולמה.</li><li><code>git pull</code> = <code>git fetch</code> + <code>git merge</code>.</li><li>ענף = מצביע. Fast-forward כש-main לא זז; אחרת three-way merge עם merge commit.</li><li>קונפליקט: עורכים את הקובץ, מוחקים את הסימונים, add + commit. ב-PR פותרים בענף לפני הסקירה.</li><li>feature/ חדש, bugfix/ לפני שחרור, hotfix/ אחרי שחרור. hotfix ממוזג ל-main וגם ל-develop.</li><li>blob = תוכן, tree = תיקייה, commit = snapshot + הורה. תוכן זהה = אותו hash = אובייקט אחד.</li><li>.gitignore לא רטרואקטיבי. לעולם לא לעשות commit לסוד, ולהחליף סודות באופן קבוע.</li></ul></div>
@@ -2938,6 +2990,6 @@ function similarity(a, b) {
 <script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.24.7/babel.min.js"></script>
 
-<script src="script.js?v=2"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>
