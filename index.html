@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>תכנות מתקדם: סיכום ההרצאות</title>
-<meta name="claude:search" content="מדריך לימוד בעברית לקורס תכנות מתקדם, המסכם שלוש עשרה הרצאות: ניהול פרויקטים, Docker ו-CI/CD, פרונטאנד ב-React עם מעבדת קוד חיה, רשתות ו-Sockets, בקאנד ב-Express, TDD, מיקרו-שירותים, בסיסי נתונים, שחרור גרסאות, Kubernetes, Kafka ו-Observability, וסוכני AI. לשונית לכל הרצאה, סימון התקדמות לכל נושא, כפתור הסבר מפורט עם שאלת בדיקה עצמית, תרשימים ומעבדת קוד חיה. study guide, lecture notes, course summary.">
+<meta name="claude:search" content="מדריך לימוד בעברית לקורס תכנות מתקדם, המסכם ארבע עשרה הרצאות: Git וניהול גרסאות, ניהול פרויקטים, Docker ו-CI/CD, פרונטאנד ב-React עם מעבדת קוד חיה, רשתות ו-Sockets, בקאנד ב-Express, TDD, מיקרו-שירותים, בסיסי נתונים, שחרור גרסאות, Kubernetes, Kafka ו-Observability, וסוכני AI. לשונית לכל הרצאה, סימון התקדמות לכל נושא, כפתור הסבר מפורט עם שאלת בדיקה עצמית, תרשימים ומעבדת קוד חיה. study guide, lecture notes, course summary.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=2">
@@ -16,14 +16,14 @@
 <header class="hero"><div class="wrap">
 <div class="hero-bar"><div class="theme-sw" role="group" aria-label="בחירת צבע תצוגה"><button type="button" data-theme-set="light" aria-pressed="true">☀ בהיר</button><button type="button" data-theme-set="dark" aria-pressed="false">☾ שחור</button></div></div>
 <div><h1>תכנות מתקדם: מדריך לימוד</h1>
-<p class="lede">13 הרצאות, כל אחת בלשונית משלה. בכל נושא אפשר לסמן "סיימתי", ולפתוח "הסבר מפורט" כשמשהו לא ברור. ההתקדמות נשמרת בדפדפן הזה.</p>
+<p class="lede">14 הרצאות, כל אחת בלשונית משלה. בכל נושא אפשר לסמן "סיימתי", ולפתוח "הסבר מפורט" כשמשהו לא ברור. ההתקדמות נשמרת בדפדפן הזה.</p>
 <div class="pass"><div><b>50%</b>פרויקט</div><div><b>50%</b>מבחן</div><div><b>60</b>ציון עובר במבחן <u>וגם</u> בציון המשוקלל</div></div></div>
 <div class="prog-card"><p class="pc-l">ההתקדמות שלך</p><p class="pc-n"><b id="allPct">0%</b><span id="allCnt"></span></p><div class="pbar big"><i id="allBar"></i></div>
 <div class="pc-btns"><button type="button" class="btn" id="contBtn">להמשיך מאיפה שעצרתי</button><button type="button" class="btn ghost" id="resetBtn">איפוס התקדמות</button></div></div>
 </div></header>
 
 <!-- ========== 0 INTRO ========== -->
-<div class="app wrap"><aside class="side" aria-label="הרצאות"><p class="side-h">הרצאות</p><ol><li><a href="#intro" data-sec="intro" style="--ac:#5b5b57"><span class="sn">00</span><span class="st">מבוא</span><span class="sc" data-scnt="intro"></span><span class="sb"><i data-sbar="intro"></i></span></a></li><li><a href="#pm" data-sec="pm" style="--ac:#2f6fdb"><span class="sn">01</span><span class="st">Agile ו-Scrum</span><span class="sc" data-scnt="pm"></span><span class="sb"><i data-sbar="pm"></i></span></a></li><li><a href="#docker" data-sec="docker" style="--ac:#0b7fa8"><span class="sn">02</span><span class="st">Docker ו-CI/CD</span><span class="sc" data-scnt="docker"></span><span class="sb"><i data-sbar="docker"></i></span></a></li><li><a href="#fe" data-sec="fe" style="--ac:#d4572a"><span class="sn">03</span><span class="st">Frontend ו-React</span><span class="sc" data-scnt="fe"></span><span class="sb"><i data-sbar="fe"></i></span></a></li><li><a href="#sock" data-sec="sock" style="--ac:#7a4cc2"><span class="sn">04</span><span class="st">רשתות ו-Sockets</span><span class="sc" data-scnt="sock"></span><span class="sb"><i data-sbar="sock"></i></span></a></li><li><a href="#be" data-sec="be" style="--ac:#1f8a4c"><span class="sn">05</span><span class="st">Backend ו-REST</span><span class="sc" data-scnt="be"></span><span class="sb"><i data-sbar="be"></i></span></a></li><li><a href="#tdd" data-sec="tdd" style="--ac:#c0261b"><span class="sn">06</span><span class="st">Backend ב-TDD</span><span class="sc" data-scnt="tdd"></span><span class="sb"><i data-sbar="tdd"></i></span></a></li><li><a href="#ms" data-sec="ms" style="--ac:#b5651d"><span class="sn">07</span><span class="st">מיקרו-שירותים</span><span class="sc" data-scnt="ms"></span><span class="sb"><i data-sbar="ms"></i></span></a></li><li><a href="#db" data-sec="db" style="--ac:#2a6f97"><span class="sn">08</span><span class="st">בסיסי נתונים</span><span class="sc" data-scnt="db"></span><span class="sb"><i data-sbar="db"></i></span></a></li><li><a href="#ship" data-sec="ship" style="--ac:#8a6d00"><span class="sn">09</span><span class="st">Shipping</span><span class="sc" data-scnt="ship"></span><span class="sb"><i data-sbar="ship"></i></span></a></li><li><a href="#run" data-sec="run" style="--ac:#3b5bdb"><span class="sn">10</span><span class="st">Kubernetes</span><span class="sc" data-scnt="run"></span><span class="sb"><i data-sbar="run"></i></span></a></li><li><a href="#watch" data-sec="watch" style="--ac:#b8327a"><span class="sn">11</span><span class="st">Observability</span><span class="sc" data-scnt="watch"></span><span class="sb"><i data-sbar="watch"></i></span></a></li><li><a href="#ai" data-sec="ai" style="--ac:#6741d9"><span class="sn">12</span><span class="st">AI וסוכנים</span><span class="sc" data-scnt="ai"></span><span class="sb"><i data-sbar="ai"></i></span></a></li></ol></aside>
+<div class="app wrap"><aside class="side" aria-label="הרצאות"><p class="side-h">הרצאות</p><ol><li><a href="#intro" data-sec="intro" style="--ac:#5b5b57"><span class="sn">00</span><span class="st">מבוא</span><span class="sc" data-scnt="intro"></span><span class="sb"><i data-sbar="intro"></i></span></a></li><li><a href="#git" data-sec="git" style="--ac:#5c940d"><span class="sn">01</span><span class="st">Git</span><span class="sc" data-scnt="git"></span><span class="sb"><i data-sbar="git"></i></span></a></li><li><a href="#pm" data-sec="pm" style="--ac:#2f6fdb"><span class="sn">02</span><span class="st">Agile ו-Scrum</span><span class="sc" data-scnt="pm"></span><span class="sb"><i data-sbar="pm"></i></span></a></li><li><a href="#docker" data-sec="docker" style="--ac:#0b7fa8"><span class="sn">03</span><span class="st">Docker ו-CI/CD</span><span class="sc" data-scnt="docker"></span><span class="sb"><i data-sbar="docker"></i></span></a></li><li><a href="#fe" data-sec="fe" style="--ac:#d4572a"><span class="sn">04</span><span class="st">Frontend ו-React</span><span class="sc" data-scnt="fe"></span><span class="sb"><i data-sbar="fe"></i></span></a></li><li><a href="#sock" data-sec="sock" style="--ac:#7a4cc2"><span class="sn">05</span><span class="st">רשתות ו-Sockets</span><span class="sc" data-scnt="sock"></span><span class="sb"><i data-sbar="sock"></i></span></a></li><li><a href="#be" data-sec="be" style="--ac:#1f8a4c"><span class="sn">06</span><span class="st">Backend ו-REST</span><span class="sc" data-scnt="be"></span><span class="sb"><i data-sbar="be"></i></span></a></li><li><a href="#tdd" data-sec="tdd" style="--ac:#c0261b"><span class="sn">07</span><span class="st">Backend ב-TDD</span><span class="sc" data-scnt="tdd"></span><span class="sb"><i data-sbar="tdd"></i></span></a></li><li><a href="#ms" data-sec="ms" style="--ac:#b5651d"><span class="sn">08</span><span class="st">מיקרו-שירותים</span><span class="sc" data-scnt="ms"></span><span class="sb"><i data-sbar="ms"></i></span></a></li><li><a href="#db" data-sec="db" style="--ac:#2a6f97"><span class="sn">09</span><span class="st">בסיסי נתונים</span><span class="sc" data-scnt="db"></span><span class="sb"><i data-sbar="db"></i></span></a></li><li><a href="#ship" data-sec="ship" style="--ac:#8a6d00"><span class="sn">10</span><span class="st">Shipping</span><span class="sc" data-scnt="ship"></span><span class="sb"><i data-sbar="ship"></i></span></a></li><li><a href="#run" data-sec="run" style="--ac:#3b5bdb"><span class="sn">11</span><span class="st">Kubernetes</span><span class="sc" data-scnt="run"></span><span class="sb"><i data-sbar="run"></i></span></a></li><li><a href="#watch" data-sec="watch" style="--ac:#b8327a"><span class="sn">12</span><span class="st">Observability</span><span class="sc" data-scnt="watch"></span><span class="sb"><i data-sbar="watch"></i></span></a></li><li><a href="#ai" data-sec="ai" style="--ac:#6741d9"><span class="sn">13</span><span class="st">AI וסוכנים</span><span class="sc" data-scnt="ai"></span><span class="sb"><i data-sbar="ai"></i></span></a></li></ol></aside>
 <main id="main"><section class="lec" id="intro" style="--ac:#5b5b57"><div class="wrap">
 
 <div class="lh"><div class="num">00</div><div><h2>מבוא: מה השתנה בעידן הסוכנים</h2><p class="sub">למה הקורס בנוי כך, ומה התפקיד שלך כשקוד נכתב על ידי AI</p></div></div>
@@ -100,10 +100,215 @@
 </div></article>
 <div class="key"><h4>מה חשוב לזכור</h4><ul><li>ציון: 50% פרויקט, 50% מבחן; צריך 60 גם במבחן וגם בציון המשוקלל.</li><li>הזמן עבר מכתיבה לסקירה ואימות. אתה אחראי על כל קוד שאישרת.</li><li>"כל הבדיקות עברו" ≠ "הקוד נכון". שלוש סיבות לכישלון סוכן: הקשר, מודל, פרומפט.</li></ul></div>
 
-<div class="lnav"><span></span><a class="btn primary" href="#pm">Agile ו-Scrum ←</a></div>
+<div class="lnav"><span></span><a class="btn primary" href="#git">Git ←</a></div>
+</div></section><section class="lec" id="git" style="--ac:#5c940d"><div class="wrap">
+
+<div class="lh"><div class="num">01</div><div><h2>Git וניהול גרסאות</h2><p class="sub">מהרצאה הראשונה: commits, ענפים, מיזוג וקונפליקטים, מה קורה בתוך .git, ואיך לא לדלוף סודות</p></div></div>
+<div class="lbar"><div class="pbar"><i data-bar="git"></i></div><span data-cnt="git"></span><button type="button" class="btn ghost" data-openall="git">פתח את כל ההסברים</button></div>
+<nav class="lt" aria-label="נושאים בהרצאה"><ol class="ltoc"><li><a href="#git-1" data-j="git-1">1. למה ניהול גרסאות</a></li><li><a href="#git-2" data-j="git-2">2. מחזור החיים של קובץ ו-commit טוב</a></li><li><a href="#git-3" data-j="git-3">3. Push, Pull ו-Fetch</a></li><li><a href="#git-4" data-j="git-4">4. ענפים ומיזוג</a></li><li><a href="#git-5" data-j="git-5">5. קונפליקטים: שלוש דרכים למזג</a></li><li><a href="#git-6" data-j="git-6">6. Feature branches, Worktrees ו-Workflow</a></li><li><a href="#git-7" data-j="git-7">7. מה יש בתוך .git</a></li><li><a href="#git-8" data-j="git-8">8. Git ואבטחה</a></li></ol></nav>
+<div class="lpre"><div class="map">
+<p class="lbl">ההרצאה בארבעה חלקים</p>
+<div class="row"><div class="n"><b>חלק 1</b><span>commit, push, pull</span></div><div class="ar">←</div><div class="n"><b>חלק 2</b><span>ענפים, מיזוג, PR</span></div><div class="ar">←</div><div class="n"><b>חלק 3</b><span>blob, tree, commit</span></div><div class="ar">←</div><div class="n hl"><b>חלק 4</b><span>.gitignore, סודות</span></div></div>
+</div></div>
+
+<article class="topic" id="git-1" data-t="git-1">
+<div class="th"><span class="tn">1</span><h3>1. למה ניהול גרסאות</h3>
+<div class="tacts"><button type="button" class="more" aria-expanded="false" aria-controls="d-git-1">הסבר מפורט</button>
+<label class="chk"><input type="checkbox" id="c-git-1" data-t="git-1"><span>סיימתי</span></label></div></div>
+<div class="deep" id="d-git-1" hidden>
+<p class="dl">במילים פשוטות</p><p>Git שומר כל גרסה של הפרויקט. אפשר לחזור לגרסה קודמת, לראות מה השתנה בין שתי גרסאות, ולעבוד כמה אנשים על אותו קוד בלי לדרוס אחד את השני. ה-repository המקומי שלך מכיל את <b>כל ההיסטוריה</b>, לא רק את הקבצים האחרונים.</p>
+<div class="dgrid"><div><p class="dl">דימוי שעוזר לזכור</p><p>כמו "היסטוריית גרסאות" במסמך משותף, רק שכל אחד מחזיק עותק מלא של ההיסטוריה במחשב שלו, ומסנכרנים מול שרת משותף.</p></div><div><p class="dl warn-l">טעות נפוצה</p><p>לחשוב ש-GitHub הוא Git. Git הוא הכלי שרץ אצלך (בתיקייה <code>.git</code>); GitHub הוא שרת שמחזיק remote repository.</p></div></div>
+<details class="quiz"><summary>בדקי את עצמך: מה ההבדל בין git clone ל-git pull?</summary><p><code>git clone</code> מעתיק repository שלם מה-remote למחשב שלך בפעם הראשונה. <code>git pull</code> מביא שינויים חדשים לתוך repository שכבר יש לך.</p></details>
+</div>
+<div class="tb">
+<div class="two">
+<div class="card"><h4>מה ניהול גרסאות נותן</h4><ul><li><b>היסטוריה וחזרה אחורה</b> (rollback)</li><li><b>השוואות</b> בין גרסאות</li><li><b>גיבוי</b></li><li><b>עבודת צוות וסנכרון</b></li></ul></div>
+<div class="card"><h4>אותן פקודות, ממשקים שונים</h4><p>אפשר לעבוד עם Git מה-<b>Terminal</b> או מתוך <b>IDE / GUI</b>. מאחורי הקלעים זו אותה פקודת <code>git</code> שעובדת על אותה תיקיית <code>.git</code>.</p></div>
+</div>
+<p>כל נקודה בהיסטוריה היא <b>גרסה</b> (v1, v2, v3...). אפשר גם לפצל מגרסה מסוימת <b>ציר זמן שני</b> (למשל v2a שיוצא מ-v2), וזה הבסיס לענפים.</p>
+<div class="fig"><div class="row" style="direction:ltr"><div class="n"><b>Local repository</b><span>המחשב שלך: כל ההיסטוריה</span></div><div class="ar">⇄</div><div class="n hl"><b>Remote repository</b><span>שרת משותף</span></div></div>
+<p class="cap">מה-remote למחשב: <code>git clone</code> / <code>git pull</code>. מהמחשב ל-remote: <code>git push</code>.</p></div>
+</div></article>
+
+<article class="topic" id="git-2" data-t="git-2">
+<div class="th"><span class="tn">2</span><h3>2. מחזור החיים של קובץ ו-commit טוב</h3>
+<div class="tacts"><button type="button" class="more" aria-expanded="false" aria-controls="d-git-2">הסבר מפורט</button>
+<label class="chk"><input type="checkbox" id="c-git-2" data-t="git-2"><span>סיימתי</span></label></div></div>
+<div class="deep" id="d-git-2" hidden>
+<p class="dl">במילים פשוטות</p><p>שינוי עובר ארבע תחנות: הוא נוצר ב-<b>working directory</b> (התיקייה שלך), נכנס ל-<b>staging area</b> עם <code>git add</code> (בוחרים מה ייכנס), נשמר ב-<b>local repo</b> עם <code>git commit</code>, ומגיע ל-<b>remote</b> עם <code>git push</code>. עד ה-push, ה-remote לא יודע כלום על ה-commits שלך.</p>
+<div class="dgrid"><div><p class="dl">דימוי שעוזר לזכור</p><p>Staging הוא כמו עגלה בסופר: מכניסים מה שרוצים (add), משלמים בקופה (commit), ורק אז לוקחים הביתה לכולם (push).</p></div><div><p class="dl warn-l">טעות נפוצה</p><p>לעשות commit ולחשוב שהצוות כבר רואה אותו. commit נשאר מקומי עד שעושים push.</p></div></div>
+<details class="quiz"><summary>בדקי את עצמך: יש לך 2 commits שעוד לא עשית להם push. מה ה-remote יודע עליהם?</summary><p>כלום. ה-remote מכיר רק את מה שהיה בו לפני כן (למשל ה-commit הראשון). השניים החדשים קיימים רק ב-local repository עד ה-push.</p></details>
+</div>
+<div class="tb">
+<div class="fig"><div class="row" style="direction:ltr"><div class="n"><b>Working directory</b><span>untracked / modified</span></div><div class="ar">→</div><div class="n"><b>Staging area</b><span>staged</span></div><div class="ar">→</div><div class="n"><b>Local repo</b><span>committed</span></div><div class="ar">→</div><div class="n hl"><b>Remote repo</b><span>synced</span></div></div>
+<p class="cap">git add (קובץ חדש או קובץ שנערך) ← git commit ← git push</p></div>
+<table class="stack"><thead><tr><th>מצב</th><th>מה זה אומר</th></tr></thead><tbody>
+<tr><td><b>untracked</b></td><td>קובץ חדש ש-Git עוד לא עוקב אחריו.</td></tr>
+<tr><td><b>modified</b></td><td>קובץ במעקב שנערך, אבל השינוי עוד לא ב-staging.</td></tr>
+<tr><td><b>staged</b></td><td>השינוי סומן עם <code>git add</code> וייכנס ל-commit הבא.</td></tr>
+<tr><td><b>committed</b></td><td>נשמר בהיסטוריה המקומית.</td></tr>
+<tr><td><b>synced</b></td><td>נדחף ל-remote עם <code>git push</code>.</td></tr>
+</tbody></table>
+<div class="note"><b>מה עושה commit טוב:</b> <b>שינוי לוגי אחד</b> בכל commit, והודעה שמסבירה <b>מה השתנה ולמה</b>.</div>
+</div></article>
+
+<article class="topic" id="git-3" data-t="git-3">
+<div class="th"><span class="tn">3</span><h3>3. Push, Pull ו-Fetch</h3>
+<div class="tacts"><button type="button" class="more" aria-expanded="false" aria-controls="d-git-3">הסבר מפורט</button>
+<label class="chk"><input type="checkbox" id="c-git-3" data-t="git-3"><span>סיימתי</span></label></div></div>
+<div class="deep" id="d-git-3" hidden>
+<p class="dl">במילים פשוטות</p><p>כשחבר צוות דוחף commit חדש, המחשב שלך לא משתנה מעצמו. צריך למשוך: <code>git fetch</code> מוריד את ה-commits החדשים (הם מופיעים ב-<code>origin/main</code>), ו-<code>git merge</code> משלב אותם ב-<code>main</code> שלך. <code>git pull</code> עושה את שניהם בצעד אחד.</p>
+<div class="dgrid"><div><p class="dl">דימוי שעוזר לזכור</p><p>fetch הוא להוריד את הדואר מתיבת הדואר; merge הוא לפתוח אותו ולתייק במגירה. pull עושה את שניהם ביחד.</p></div><div><p class="dl warn-l">טעות נפוצה</p><p>לחשוב שאחרי <code>git fetch</code> הקבצים שלך כבר מעודכנים. fetch רק מוריד; <code>main</code> שלך זז רק אחרי merge.</p></div></div>
+<details class="quiz"><summary>בדקי את עצמך: Alice דחפה את C3. מה Bob צריך לעשות כדי לראות אותו?</summary><p><code>git pull</code>, כלומר fetch (הורדת C3) ואז merge (הזזת main שלו ל-C3). עד אז, אצל Bob אין C3.</p></details>
+</div>
+<div class="tb">
+<div class="fig"><div class="row" style="direction:ltr"><div class="n"><b>Alice</b><span>C1 · C2 · C3</span></div><div class="ar">→</div><div class="n hl"><b>Remote</b><span>git push: C1 · C2 · C3</span></div><div class="ar">→</div><div class="n"><b>Bob</b><span>git pull: מקבל את C3</span></div></div>
+<p class="cap">Alice עשתה commit ל-C3 ודחפה. ל-Bob אין עדיין C3 עד שהוא מושך.</p></div>
+<div class="two">
+<div class="card"><h4><code>git fetch</code></h4><p>מוריד commits חדשים מה-remote. הם מופיעים תחת <code>origin/main</code>, אבל <code>main</code> שלך עוד לא זז.</p></div>
+<div class="card"><h4><code>git merge</code></h4><p>משלב אותם: <code>main</code> זז קדימה ל-commit החדש (למשל C4 שחבר דחף).</p></div>
+</div>
+<pre><span class="k">$</span> git pull     <span class="c"># = git fetch + git merge</span></pre>
+</div></article>
+
+<article class="topic" id="git-4" data-t="git-4">
+<div class="th"><span class="tn">4</span><h3>4. ענפים ומיזוג: Fast-forward ו-Three-way</h3>
+<div class="tacts"><button type="button" class="more" aria-expanded="false" aria-controls="d-git-4">הסבר מפורט</button>
+<label class="chk"><input type="checkbox" id="c-git-4" data-t="git-4"><span>סיימתי</span></label></div></div>
+<div class="deep" id="d-git-4" hidden>
+<p class="dl">במילים פשוטות</p><p>ענף (branch) הוא רק <b>מצביע</b> ל-commit. <code>HEAD</code> מסמן איפה את נמצאת עכשיו. כשממזגים ענף: אם <code>main</code> לא זז מאז הפיצול, Git פשוט מקדם את המצביע (<b>fast-forward</b>). אם גם <code>main</code> קיבל commits חדשים, Git יוצר <b>merge commit</b> עם שני הורים (<b>three-way merge</b>).</p>
+<div class="dgrid"><div><p class="dl">דימוי שעוזר לזכור</p><p>Fast-forward: הלכת לבד בשביל, אז רק מזיזים את הסימנייה קדימה. Three-way: שני שבילים התפצלו, וצריך צומת חדש שמחבר ביניהם.</p></div><div><p class="dl warn-l">טעות נפוצה</p><p>לחשוב שענף הוא עותק של כל הקבצים. ענף הוא מצביע קטן; יצירה שלו כמעט לא עולה כלום.</p></div></div>
+<details class="quiz"><summary>בדקי את עצמך: מתי מתקבל merge commit?</summary><p>כש-main והענף שניהם התקדמו מאז הפיצול (three-way merge). אם רק הענף התקדם, יש fast-forward ואין merge commit.</p></details>
+</div>
+<div class="tb">
+<h4>Fast-forward</h4>
+<div class="fig"><svg viewBox="0 0 520 130" dir="ltr" role="img" aria-label="Fast-forward merge: main זז מ-C1 ל-C3">
+<g font-size="13">
+<path class="ln" d="M76 60H184M216 60H324"/>
+<circle class="box" cx="60" cy="60" r="16"/><text x="60" y="65" text-anchor="middle">C1</text>
+<circle class="box" cx="200" cy="60" r="16"/><text x="200" y="65" text-anchor="middle">C2</text>
+<circle class="box" cx="340" cy="60" r="16"/><text x="340" y="65" text-anchor="middle">C3</text>
+<text x="340" y="26" text-anchor="middle" class="tm">feature/x</text>
+<text x="60" y="104" text-anchor="middle" direction="rtl" class="tm">main (לפני)</text>
+<rect class="yel" x="300" y="88" width="80" height="24"/><text x="340" y="105" text-anchor="middle" direction="rtl" class="tk">main (אחרי)</text>
+<text x="455" y="56" text-anchor="middle" direction="rtl" class="tm" font-size="12">main לא זז</text><text x="455" y="72" text-anchor="middle" direction="rtl" class="tm" font-size="12">מאז הפיצול</text>
+</g></svg>
+<p class="cap"><code>git switch -c feature/x</code> ← <code>git commit</code> ← <code>git switch main</code> ← <code>git merge feature/x</code>: main פשוט מתקדם ל-C3.</p></div>
+<h4>Three-way merge</h4>
+<div class="fig"><svg viewBox="0 0 520 170" dir="ltr" role="img" aria-label="Three-way merge: ענף feature ו-main נפגשים ב-merge commit M">
+<g font-size="13">
+<path class="ln" d="M76 120H164M196 120H304M356 120H434M188 108L248 52M264 40H344M360 52L438 108"/>
+<circle class="box" cx="60" cy="120" r="16"/><text x="60" y="125" text-anchor="middle">C1</text>
+<circle class="box" cx="180" cy="120" r="16"/><text x="180" y="125" text-anchor="middle">C2</text>
+<circle class="box" cx="340" cy="120" r="16"/><text x="340" y="125" text-anchor="middle">C3</text>
+<circle class="box" cx="256" cy="40" r="16"/><text x="256" y="45" text-anchor="middle">F1</text>
+<circle class="box" cx="352" cy="40" r="16"/><text x="352" y="45" text-anchor="middle">F2</text>
+<circle class="yel" cx="450" cy="120" r="16"/><text x="450" y="125" text-anchor="middle" class="tk">M</text>
+<text x="304" y="16" text-anchor="middle" direction="rtl" class="tm">feature/x: העבודה של הפיצ'ר</text>
+<text x="300" y="156" text-anchor="middle" direction="rtl" class="tm">C3: עבודה חדשה של main עצמו</text>
+<text x="450" y="156" text-anchor="middle" class="tm">merge commit</text>
+</g></svg>
+<p class="cap">M הוא commit עם שני הורים: C3 (מ-main) ו-F2 (מהענף).</p></div>
+</div></article>
+
+<article class="topic" id="git-5" data-t="git-5">
+<div class="th"><span class="tn">5</span><h3>5. קונפליקטים: שלוש דרכים למזג</h3>
+<div class="tacts"><button type="button" class="more" aria-expanded="false" aria-controls="d-git-5">הסבר מפורט</button>
+<label class="chk"><input type="checkbox" id="c-git-5" data-t="git-5"><span>סיימתי</span></label></div></div>
+<div class="deep" id="d-git-5" hidden>
+<p class="dl">במילים פשוטות</p><p>קונפליקט קורה כששני אנשים שינו את <b>אותה שורה</b> בצורה שונה, ו-Git לא יודע מה לבחור. הוא מסמן את המקום בקובץ עם <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code> ו-<code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>. את עורכת את הקובץ לגרסה הנכונה, ואז <code>git add</code> ו-<code>git commit</code> כדי לסיים את המיזוג.</p>
+<div class="dgrid"><div><p class="dl">דימוי שעוזר לזכור</p><p>שני עורכים תיקנו את אותו משפט במאמר. מישהו צריך לקרוא את שתי הגרסאות ולהחליט מה נשאר.</p></div><div><p class="dl warn-l">טעות נפוצה</p><p>להשאיר את שורות הסימון (<code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> וכו') בקוד ולעשות commit. צריך למחוק אותן ולהשאיר רק את הקוד הנכון.</p></div></div>
+<details class="quiz"><summary>בדקי את עצמך: במסלול 3 (PR), איפה פותרים את הקונפליקט?</summary><p>בענף הפיצ'ר במחשב שלך: <code>git pull origin main</code> לתוך הענף, פותרים, add + commit + push. כך ה-PR מגיע לסקירה כשהוא כבר נקי מקונפליקטים.</p></details>
+</div>
+<div class="tb">
+<pre dir="ltr"><span class="c">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD (main)</span>
+const MAX_MB = 100;
+<span class="c">=======</span>
+const MAX_MB = 250;
+<span class="c">&gt;&gt;&gt;&gt;&gt;&gt;&gt; origin/main</span></pre>
+<p class="cap">דוגמה מההרצאה: אצלך <code>MAX_MB = 100</code>, וחבר צוות דחף <code>MAX_MB = 250</code>.</p>
+<table class="stack"><thead><tr><th>מסלול</th><th>מתי</th><th>הצעדים</th></tr></thead><tbody>
+<tr><td><b>1. merge דרך git pull</b></td><td>עבדת על main, ומישהו דחף בינתיים</td><td><code>git pull</code> (fetch, ואז merge עם קונפליקט) ← פותרים ← <code>git add</code>, <code>git commit</code> ← <code>git push</code></td></tr>
+<tr><td><b>2. merge מקומי, ואז push</b></td><td>יש ענף פיצ'ר, וממזגים אותו בעצמך</td><td><code>git checkout main</code> ← <code>git pull</code> ← <code>git merge feature/x</code> ← פותרים, <code>git add</code>, <code>git commit</code> ← <code>git push</code></td></tr>
+<tr><td><b>3. merge דרך Pull Request</b></td><td>main מוגן, וכל שינוי עובר סקירה</td><td><code>git pull origin main</code> (לתוך הענף) ← פותרים, add, commit ← <code>git push</code> ← פותחים PR ← אחרי אישור: Merge ← <code>git checkout main</code>, <code>git pull</code></td></tr>
+</tbody></table>
+<div class="note"><b>Pull Requests:</b> ענפים מוגנים (protected branches) לא מקבלים push ישיר. PR מאגד כמה commits ל<b>סקירה לפני שהם ממוזגים</b>.</div>
+</div></article>
+
+<article class="topic" id="git-6" data-t="git-6">
+<div class="th"><span class="tn">6</span><h3>6. Feature branches, Worktrees ו-Workflow</h3>
+<div class="tacts"><button type="button" class="more" aria-expanded="false" aria-controls="d-git-6">הסבר מפורט</button>
+<label class="chk"><input type="checkbox" id="c-git-6" data-t="git-6"><span>סיימתי</span></label></div></div>
+<div class="deep" id="d-git-6" hidden>
+<p class="dl">במילים פשוטות</p><p>כל משימה מקבלת ענף משלה, שיוצא מ-main. עובדים, דוחפים, ומדי פעם מושכים את main פנימה כדי לתפוס קונפליקטים מוקדם. כשמוכנים, פותחים PR, מתקנים לפי הסקירה, ממזגים ומוחקים את הענף. <b>Worktree</b> מאפשר לפתוח כמה ענפים בבת אחת בתיקיות נפרדות, בלי לעשות stash או clone נוסף.</p>
+<div class="dgrid"><div><p class="dl">דימוי שעוזר לזכור</p><p>Worktrees הם כמה שולחנות עבודה שחולקים ארכיון אחד: כל שולחן עם מסמכים פתוחים משלו, אבל ההיסטוריה (ה-<code>.git</code>) אחת.</p></div><div><p class="dl warn-l">טעות נפוצה</p><p>לבלבל בין bugfix ל-hotfix. <b>bugfix/</b> מתקן באג <b>לפני</b> שחרור לייצור; <b>hotfix/</b> מתקן באג <b>אחרי</b> שכבר שוחרר.</p></div></div>
+<details class="quiz"><summary>בדקי את עצמך: ב-Workflow מההרצאה, לאן ממוזג hotfix?</summary><p>hotfix יוצא מ-main, וממוזג גם ל-main וגם ל-develop, כדי שהתיקון לא ילך לאיבוד בגרסה הבאה.</p></details>
+</div>
+<div class="tb">
+<h4>מחזור החיים של feature branch</h4>
+<div class="fig"><div class="row" style="direction:ltr"><div class="n"><b>1. branch created</b><span>מ-main</span></div><div class="ar">→</div><div class="n"><b>2. commit + push</b><span>F1, F2</span></div><div class="ar">→</div><div class="n"><b>3. merged into main</b><span>via PR</span></div><div class="ar">→</div><div class="n hl"><b>4. git branch -d</b><span>feature/x</span></div></div>
+<p class="cap">דוגמה מההרצאה: feature/search נפתח ביום שני; ביום רביעי מושכים פנימה את main (עם תיקון bugfix/login שמוזג בינתיים) ופותרים קונפליקטים; ביום חמישי PR, סקירה ותיקונים; ביום שישי אישור, מיזוג ומחיקת הענף.</p></div>
+<div class="two">
+<div class="card"><h4>מוסכמות שמות</h4><ul><li><code>feature/</code>: פונקציונליות חדשה</li><li><code>bugfix/</code>: תיקון באג <b>לפני</b> שחרור לייצור</li><li><code>hotfix/</code>: תיקון באג <b>אחרי</b> שחרור לייצור</li></ul></div>
+<div class="card"><h4>Worktrees</h4><p>כמה תיקיות (<code>~/repo</code> על main, <code>~/repo-feature-x</code>, <code>~/repo-hotfix</code>), כל אחת על ענף אחר עם <b>קבצי עבודה, index ושינויים לא שמורים משלה</b>, וכולן חולקות <b>מאגר אובייקטים אחד</b> (<code>.git</code>).</p></div>
+</div>
+<h4>Workflow עם develop ו-release</h4>
+<table class="stack"><thead><tr><th>ענף</th><th>יוצא מ-</th><th>ממוזג ל-</th></tr></thead><tbody>
+<tr><td><code>develop</code></td><td>main</td><td>ענף האינטגרציה השוטף</td></tr>
+<tr><td><code>feature/*</code></td><td>develop</td><td>develop</td></tr>
+<tr><td><code>release</code></td><td>develop (חותכים ענף שחרור)</td><td>main (merge + tag כשהגרסה יוצאת), ובחזרה ל-develop</td></tr>
+<tr><td><code>hotfix</code></td><td>main</td><td>main וגם develop</td></tr>
+</tbody></table>
+</div></article>
+
+<article class="topic" id="git-7" data-t="git-7">
+<div class="th"><span class="tn">7</span><h3>7. מה יש בתוך .git: blob, tree, commit</h3>
+<div class="tacts"><button type="button" class="more" aria-expanded="false" aria-controls="d-git-7">הסבר מפורט</button>
+<label class="chk"><input type="checkbox" id="c-git-7" data-t="git-7"><span>סיימתי</span></label></div></div>
+<div class="deep" id="d-git-7" hidden>
+<p class="dl">במילים פשוטות</p><p>כל commit הוא <b>תמונת מצב (snapshot)</b> מלאה של הפרויקט. Git שומר שלושה סוגי אובייקטים ב-<code>.git/objects/</code>: <b>blob</b> (תוכן של קובץ), <b>tree</b> (תיקייה: אילו שמות מצביעים לאילו blobs ו-trees), ו-<b>commit</b> (מצביע ל-tree הראשי ול-commit ההורה). כל אובייקט מזוהה ב-<b>hash של התוכן שלו</b>, ולכן קובץ שלא השתנה לא נשמר שוב.</p>
+<div class="dgrid"><div><p class="dl">דימוי שעוזר לזכור</p><p>מחסן שבו כל קופסה מסומנת לפי מה שיש בתוכה. אם שני מדפים צריכים את אותה קופסה בדיוק, שמים פתק שמצביע עליה במקום לשכפל אותה.</p></div><div><p class="dl warn-l">טעות נפוצה</p><p>לחשוב ש-Git שומר רק "הפרשים" בין גרסאות. במודל ש-commit מצביע עליו, כל commit הוא snapshot שלם, וחיסכון המקום מגיע משימוש חוזר באובייקטים זהים.</p></div></div>
+<details class="quiz"><summary>בדקי את עצמך: README.md ו-docs/README.md עם אותו תוכן בדיוק. כמה blobs יש?</summary><p>אחד. תוכן זהה נותן hash זהה, ולכן זה אובייקט אחד עם שני שמות.</p></details>
+</div>
+<div class="tb">
+<div class="fig"><svg viewBox="0 0 520 190" dir="ltr" role="img" aria-label="commit מצביע ל-tree שמצביע לשני blobs">
+<g font-size="13">
+<path class="ln" d="M260 46V72M260 102L150 138M260 102L370 138"/>
+<rect class="yel" x="190" y="10" width="140" height="36"/><text x="260" y="26" text-anchor="middle" class="tk">commit A</text><text x="260" y="40" text-anchor="middle" class="tk" font-size="11">a1b2c3d...</text>
+<rect class="box" x="190" y="72" width="140" height="30"/><text x="260" y="92" text-anchor="middle">tree · 9c1a0ff...</text>
+<rect class="box" x="70" y="138" width="160" height="36"/><text x="150" y="154" text-anchor="middle">blob: README.md</text><text x="150" y="168" text-anchor="middle" class="tm" font-size="11">ba0e162...</text>
+<rect class="box" x="290" y="138" width="160" height="36"/><text x="370" y="154" text-anchor="middle">blob: app.py</text><text x="370" y="168" text-anchor="middle" class="tm" font-size="11">43837c5...</text>
+</g></svg>
+<p class="cap">ב-<code>.git/objects/</code> כל אובייקט נשמר בתיקייה לפי שני התווים הראשונים של ה-hash: <code>a1/b2c3d...</code>, <code>9c/1a0ff...</code>.</p></div>
+<table class="stack"><thead><tr><th>commit</th><th>מה השתנה</th><th>אובייקטים חדשים</th></tr></thead><tbody>
+<tr><td><b>A</b></td><td>שני קבצים: README.md, app.py</td><td>commit, tree, 2 blobs</td></tr>
+<tr><td><b>B</b> (הורה: A)</td><td>רק app.py נערך</td><td>commit, tree, blob אחד (app.py החדש). README.md <b>משתמש שוב</b> ב-blob הקיים ba0e162</td></tr>
+<tr><td><b>C</b></td><td>נוספה תיקייה docs/ עם README.md ו-guide.md</td><td>commit, tree ראשי, tree ל-docs/, blob ל-guide.md. docs/README.md זהה ל-README.md, ולכן <b>אותו blob</b></td></tr>
+</tbody></table>
+</div></article>
+
+<article class="topic" id="git-8" data-t="git-8">
+<div class="th"><span class="tn">8</span><h3>8. Git ואבטחה: .gitignore וסודות</h3>
+<div class="tacts"><button type="button" class="more" aria-expanded="false" aria-controls="d-git-8">הסבר מפורט</button>
+<label class="chk"><input type="checkbox" id="c-git-8" data-t="git-8"><span>סיימתי</span></label></div></div>
+<div class="deep" id="d-git-8" hidden>
+<p class="dl">במילים פשוטות</p><p><code>.gitignore</code> אומר ל-Git אילו קבצים לא לעקוב אחריהם (למשל <code>.env</code> או <code>node_modules/</code>). אבל הוא עובד רק על קבצים <b>חדשים</b>: קובץ שכבר נכנס ל-commit נשאר בהיסטוריה. לכן סוד שנכנס ל-commit פעם אחת נחשב דלוף, גם אם מחקת אותו אחר כך.</p>
+<div class="dgrid"><div><p class="dl">דימוי שעוזר לזכור</p><p>Git הוא יומן בעט, לא בעיפרון. מחיקה בעמוד הבא לא מוחקת את מה שכבר נכתב בעמודים הקודמים.</p></div><div><p class="dl warn-l">טעות נפוצה</p><p>להוסיף קובץ ל-<code>.gitignore</code> אחרי שכבר עשו לו commit ולחשוב שהבעיה נפתרה. ה-gitignore לא רטרואקטיבי.</p></div></div>
+<details class="quiz"><summary>בדקי את עצמך: למה מומלץ להחליף (rotate) סודות באופן קבוע?</summary><p>כי אם סוד דולף, הנזק מוגבל לזמן עד ההחלפה הבאה. ככה ממזערים את הנזק האפשרי של דליפה.</p></details>
+</div>
+<div class="tb">
+<div class="two">
+<div class="card"><h4><code>.gitignore</code></h4><ul><li>רשימת תבניות ש-Git <b>לעולם לא יעקוב</b> אחריהן.</li><li>עובד <b>רק על קבצים חדשים</b>; לא רטרואקטיבי.</li><li>הקובץ <code>.gitignore</code> עצמו נכנס ל-commit; הוא לא סוד.</li></ul></div>
+<div class="card"><h4>כלל: לעולם לא לעשות commit לסוד</h4><ul><li>כל מידע רגיש שנכנס ל-commit הופך לחלק מההיסטוריה של Git.</li><li>אף פעם, בשום מצב, לא לעשות commit למידע רגיש.</li><li>החלפה תקופתית של סודות (rotation) ממזערת את הנזק של דליפה.</li></ul></div>
+</div>
+</div></article>
+
+<div class="key"><h4>מה חשוב לזכור</h4><ul><li>working directory ← (add) staging ← (commit) local repo ← (push) remote. commit שלא נדחף קיים רק אצלך.</li><li>commit טוב: שינוי לוגי אחד, והודעה שאומרת מה ולמה.</li><li><code>git pull</code> = <code>git fetch</code> + <code>git merge</code>.</li><li>ענף = מצביע. Fast-forward כש-main לא זז; אחרת three-way merge עם merge commit.</li><li>קונפליקט: עורכים את הקובץ, מוחקים את הסימונים, add + commit. ב-PR פותרים בענף לפני הסקירה.</li><li>feature/ חדש, bugfix/ לפני שחרור, hotfix/ אחרי שחרור. hotfix ממוזג ל-main וגם ל-develop.</li><li>blob = תוכן, tree = תיקייה, commit = snapshot + הורה. תוכן זהה = אותו hash = אובייקט אחד.</li><li>.gitignore לא רטרואקטיבי. לעולם לא לעשות commit לסוד, ולהחליף סודות באופן קבוע.</li></ul></div>
+
+<div class="lnav"><a class="btn" href="#intro">→ מבוא</a><a class="btn primary" href="#pm">Agile ו-Scrum ←</a></div>
 </div></section><section class="lec" id="pm" style="--ac:#2f6fdb"><div class="wrap">
 
-<div class="lh"><div class="num">01</div><div><h2>Agile, Scrum ומעקב משימות</h2><p class="sub">איך מתכננים עבודה, ואיך עובדים בצוות עם Spec Kit, Linear ו-Git</p></div></div>
+<div class="lh"><div class="num">02</div><div><h2>Agile, Scrum ומעקב משימות</h2><p class="sub">איך מתכננים עבודה, ואיך עובדים בצוות עם Spec Kit, Linear ו-Git</p></div></div>
 <div class="lbar"><div class="pbar"><i data-bar="pm"></i></div><span data-cnt="pm"></span><button type="button" class="btn ghost" data-openall="pm">פתח את כל ההסברים</button></div>
 <nav class="lt" aria-label="נושאים בהרצאה"><ol class="ltoc"><li><a href="#pm-1" data-j="pm-1">חלק 1: לפני Agile, לתכנן הכול מראש</a></li><li><a href="#pm-2" data-j="pm-2">חלק 2: Agile ו-Scrum</a></li><li><a href="#pm-3" data-j="pm-3">חלק 3: מערכות מעקב ועבודה בצוות</a></li><li><a href="#pm-4" data-j="pm-4">Spec-Driven Development עם GitHub Spec Kit</a></li></ol></nav>
 <div class="lpre">
@@ -249,10 +454,10 @@
 </div></article>
 <div class="key"><h4>מה חשוב לזכור</h4><ul><li>Waterfall: שלבים חד-כיווניים (Royce 1970). V-model: בדיקה מקבילה לכל שלב. Prototype: אב-טיפוס מהיר ומשוב.</li><li>Scrum: ספרינט 2–3 שבועות; Planning, Daily Scrum, Review ו-Retro. XP: זוגות, TDD, CI, שחרורים קטנים.</li><li>Epic ⊃ Story ⊃ Task ⊃ Subtask. זרימה: PRD ← Ticket ← Spec ← Tests ← Implementation.</li><li>ב-Spec-Driven, ה-spec הוא מקור האמת: חסר משהו? מתקנים את ה-spec ומייצרים מחדש.</li><li>ענף לכל issue, קבוצות קטנות עם סקירה, למזג את dev לפני PR, ולהריץ בדיקות אחרי פתרון קונפליקט.</li></ul></div>
 
-<div class="lnav"><a class="btn" href="#intro">→ מבוא</a><a class="btn primary" href="#docker">Docker ו-CI/CD ←</a></div>
+<div class="lnav"><a class="btn" href="#git">→ Git</a><a class="btn primary" href="#docker">Docker ו-CI/CD ←</a></div>
 </div></section><section class="lec" id="docker" style="--ac:#0b7fa8"><div class="wrap">
 
-<div class="lh"><div class="num">02</div><div><h2>Docker ו-CI/CD</h2><p class="sub">תלויות, אריזה לקונטיינר, ופייפליין שבודק ומשחרר אוטומטית</p></div></div>
+<div class="lh"><div class="num">03</div><div><h2>Docker ו-CI/CD</h2><p class="sub">תלויות, אריזה לקונטיינר, ופייפליין שבודק ומשחרר אוטומטית</p></div></div>
 <div class="lbar"><div class="pbar"><i data-bar="docker"></i></div><span data-cnt="docker"></span><button type="button" class="btn ghost" data-openall="docker">פתח את כל ההסברים</button></div>
 <nav class="lt" aria-label="נושאים בהרצאה"><ol class="ltoc"><li><a href="#docker-1" data-j="docker-1">פתיחה: תלויות ב-Node.js</a></li><li><a href="#docker-2" data-j="docker-2">חלק 1: אריזה עם Docker</a></li><li><a href="#docker-3" data-j="docker-3">חלק 2: Continuous Integration</a></li><li><a href="#docker-4" data-j="docker-4">גרסאות סמנטיות (SemVer)</a></li><li><a href="#docker-5" data-j="docker-5">Registries ושחרור image</a></li></ol></nav>
 <div class="lpre">
@@ -451,7 +656,7 @@ jobs:
 <div class="lnav"><a class="btn" href="#pm">→ Agile ו-Scrum</a><a class="btn primary" href="#fe">Frontend ו-React ←</a></div>
 </div></section><section class="lec" id="fe" style="--ac:#d4572a"><div class="wrap">
 
-<div class="lh"><div class="num">03</div><div><h2>Frontend: HTML, CSS ו-React</h2><p class="sub">מעמוד סטטי לקומפוננטות, state, ניתוב, effects ו-React Native</p></div></div>
+<div class="lh"><div class="num">04</div><div><h2>Frontend: HTML, CSS ו-React</h2><p class="sub">מעמוד סטטי לקומפוננטות, state, ניתוב, effects ו-React Native</p></div></div>
 <div class="lbar"><div class="pbar"><i data-bar="fe"></i></div><span data-cnt="fe"></span><button type="button" class="btn ghost" data-openall="fe">פתח את כל ההסברים</button></div>
 <nav class="lt" aria-label="נושאים בהרצאה"><ol class="ltoc"><li><a href="#fe-1" data-j="fe-1">חלק 1: HTML, CSS ו-JS בקצרה</a></li><li><a href="#fe-2" data-j="fe-2">חלק 2: React</a></li><li><a href="#fe-3" data-j="fe-3">React Native: אותו React, renderer אחר</a></li><li><a href="#fe-4" data-j="fe-4">מעבדה אינטראקטיבית: משנים קוד ורואים מה קורה</a></li></ol></nav>
 <div class="lpre">
@@ -939,7 +1144,7 @@ function App() {
 <div class="lnav"><a class="btn" href="#docker">→ Docker ו-CI/CD</a><a class="btn primary" href="#sock">רשתות ו-Sockets ←</a></div>
 </div></section><section class="lec" id="sock" style="--ac:#7a4cc2"><div class="wrap">
 
-<div class="lh"><div class="num">04</div><div><h2>רשתות ו-Sockets</h2><p class="sub">פרוטוקולים, מודל השכבות, פורטים, כתובות IP, ו-UDP מול TCP בקוד</p></div></div>
+<div class="lh"><div class="num">05</div><div><h2>רשתות ו-Sockets</h2><p class="sub">פרוטוקולים, מודל השכבות, פורטים, כתובות IP, ו-UDP מול TCP בקוד</p></div></div>
 <div class="lbar"><div class="pbar"><i data-bar="sock"></i></div><span data-cnt="sock"></span><button type="button" class="btn ghost" data-openall="sock">פתח את כל ההסברים</button></div>
 <nav class="lt" aria-label="נושאים בהרצאה"><ol class="ltoc"><li><a href="#sock-1" data-j="sock-1">מוטיבציה: Alice ו-Bob</a></li><li><a href="#sock-2" data-j="sock-2">שכבות: לפרק משימה גדולה</a></li><li><a href="#sock-3" data-j="sock-3">פורטים: כמה אפליקציות על אותו מחשב</a></li><li><a href="#sock-4" data-j="sock-4">כתובות IP: לזהות מחשב בכל העולם</a></li><li><a href="#sock-5" data-j="sock-5">UDP מול TCP</a></li><li><a href="#sock-6" data-j="sock-6">Socket API</a></li></ol></nav>
 <div class="lpre">
@@ -1126,7 +1331,7 @@ s.close()</pre>
 <div class="lnav"><a class="btn" href="#fe">→ Frontend ו-React</a><a class="btn primary" href="#be">Backend ו-REST ←</a></div>
 </div></section><section class="lec" id="be" style="--ac:#1f8a4c"><div class="wrap">
 
-<div class="lh"><div class="num">05</div><div><h2>Backend: HTTP, Express, הזדהות ו-REST</h2><p class="sub">מקובץ JSON בדפדפן לשרת אמיתי עם שכבות, Cookies ו-JWT</p></div></div>
+<div class="lh"><div class="num">06</div><div><h2>Backend: HTTP, Express, הזדהות ו-REST</h2><p class="sub">מקובץ JSON בדפדפן לשרת אמיתי עם שכבות, Cookies ו-JWT</p></div></div>
 <div class="lbar"><div class="pbar"><i data-bar="be"></i></div><span data-cnt="be"></span><button type="button" class="btn ghost" data-openall="be">פתח את כל ההסברים</button></div>
 <nav class="lt" aria-label="נושאים בהרצאה"><ol class="ltoc"><li><a href="#be-1" data-j="be-1">חלק 1: מ-videos.json לשרת</a></li><li><a href="#be-2" data-j="be-2">הזדהות: איך השרת יודע מי אתה?</a></li><li><a href="#be-3" data-j="be-3">חלק 2: REST</a></li><li><a href="#be-4" data-j="be-4">חלק 3: מבנה של Backend (MVC בשכבות)</a></li></ol></nav>
 <div class="lpre">
@@ -1354,7 +1559,7 @@ app.get("/api/videos", requireLogin, (req, res) =&gt;
 <div class="lnav"><a class="btn" href="#sock">→ רשתות ו-Sockets</a><a class="btn primary" href="#tdd">Backend ב-TDD ←</a></div>
 </div></section><section class="lec" id="tdd" style="--ac:#c0261b"><div class="wrap">
 
-<div class="lh"><div class="num">06</div><div><h2>Backend ב-TDD</h2><p class="sub">בונים את ה-API של FooTube מתיקייה ריקה, בדיקה אחר בדיקה</p></div></div>
+<div class="lh"><div class="num">07</div><div><h2>Backend ב-TDD</h2><p class="sub">בונים את ה-API של FooTube מתיקייה ריקה, בדיקה אחר בדיקה</p></div></div>
 <div class="lbar"><div class="pbar"><i data-bar="tdd"></i></div><span data-cnt="tdd"></span><button type="button" class="btn ghost" data-openall="tdd">פתח את כל ההסברים</button></div>
 <nav class="lt" aria-label="נושאים בהרצאה"><ol class="ltoc"><li><a href="#tdd-1" data-j="tdd-1">הקצב: Red ← Green ← Refactor</a></li><li><a href="#tdd-2" data-j="tdd-2">מפת הדרך: 10 צעדים</a></li><li><a href="#tdd-3" data-j="tdd-3">צעד 0: הקמה</a></li><li><a href="#tdd-4" data-j="tdd-4">צעד 1: ה-Domain של Video</a></li><li><a href="#tdd-5" data-j="tdd-5">צעד 2: Channel ו-User</a></li><li><a href="#tdd-6" data-j="tdd-6">צעד 3: Repository ובדיקות חוזה</a></li><li><a href="#tdd-7" data-j="tdd-7">צעד 4: Service עם הזרקת תלויות</a></li><li><a href="#tdd-8" data-j="tdd-8">צעד 5: בדיקת API ראשונה</a></li><li><a href="#tdd-9" data-j="tdd-9">צעד 6: ולידציה עם zod</a></li><li><a href="#tdd-10" data-j="tdd-10">צעד 7: לכל שגיאה דרך יציאה אחת</a></li></ol></nav>
 <div class="lpre">
@@ -1626,7 +1831,7 @@ app.use(errorHandler);   <span class="c">// אחרון!</span></pre>
 <div class="lnav"><a class="btn" href="#be">→ Backend ו-REST</a><a class="btn primary" href="#ms">מיקרו-שירותים ←</a></div>
 </div></section><section class="lec" id="ms" style="--ac:#b5651d"><div class="wrap">
 
-<div class="lh"><div class="num">07</div><div><h2>מיקרו-שירותים</h2><p class="sub">פירוק המונולית: Docker Compose, Gateway, הוצאת שירותים, ואירועים עם RabbitMQ</p></div></div>
+<div class="lh"><div class="num">08</div><div><h2>מיקרו-שירותים</h2><p class="sub">פירוק המונולית: Docker Compose, Gateway, הוצאת שירותים, ואירועים עם RabbitMQ</p></div></div>
 <div class="lbar"><div class="pbar"><i data-bar="ms"></i></div><span data-cnt="ms"></span><button type="button" class="btn ghost" data-openall="ms">פתח את כל ההסברים</button></div>
 <nav class="lt" aria-label="נושאים בהרצאה"><ol class="ltoc"><li><a href="#ms-1" data-j="ms-1">חלק 1: המונולית שיש לנו</a></li><li><a href="#ms-2" data-j="ms-2">חלק 2: Docker Compose</a></li><li><a href="#ms-3" data-j="ms-3">חלק 3: API Gateway</a></li><li><a href="#ms-4" data-j="ms-4">חלק 4: הוצאת Users, והבעיה של מחיקה</a></li><li><a href="#ms-5" data-j="ms-5">חלק 5: הוצאת Channels, ושרשרת אירועים</a></li></ol></nav>
 <div class="lpre">
@@ -1788,7 +1993,7 @@ users:
 <div class="lnav"><a class="btn" href="#tdd">→ Backend ב-TDD</a><a class="btn primary" href="#db">בסיסי נתונים ←</a></div>
 </div></section><section class="lec" id="db" style="--ac:#2a6f97"><div class="wrap">
 
-<div class="lh"><div class="num">08</div><div><h2>בסיסי נתונים: SQL, ORM ו-MongoDB</h2><p class="sub">מגיליון אלקטרוני לטבלאות עם מפתחות, דרך Prisma, ועד מסמכים</p></div></div>
+<div class="lh"><div class="num">09</div><div><h2>בסיסי נתונים: SQL, ORM ו-MongoDB</h2><p class="sub">מגיליון אלקטרוני לטבלאות עם מפתחות, דרך Prisma, ועד מסמכים</p></div></div>
 <div class="lbar"><div class="pbar"><i data-bar="db"></i></div><span data-cnt="db"></span><button type="button" class="btn ghost" data-openall="db">פתח את כל ההסברים</button></div>
 <nav class="lt" aria-label="נושאים בהרצאה"><ol class="ltoc"><li><a href="#db-1" data-j="db-1">חלק 1: מודל רלציוני ב-PostgreSQL</a></li><li><a href="#db-2" data-j="db-2">חלק 2: ORM עם Prisma</a></li><li><a href="#db-3" data-j="db-3">חלק 3: MongoDB, מסמכים</a></li><li><a href="#db-4" data-j="db-4">חלק 4: ארבעה מימושים, חוזה אחד</a></li></ol></nav>
 <div class="lpre">
@@ -1955,7 +2160,7 @@ async update(video) {   <span class="c">// כמו RETURNING * ב-SQL</span>
 <div class="lnav"><a class="btn" href="#ms">→ מיקרו-שירותים</a><a class="btn primary" href="#ship">Shipping ←</a></div>
 </div></section><section class="lec" id="ship" style="--ac:#8a6d00"><div class="wrap">
 
-<div class="lh"><div class="num">09</div><div><h2>Shipping: Check, Release, Deploy</h2><p class="sub">מ-"אצלי זה עובד" לפריסה בטוחה, עם גרסאות, סביבות ומיגרציות</p></div></div>
+<div class="lh"><div class="num">10</div><div><h2>Shipping: Check, Release, Deploy</h2><p class="sub">מ-"אצלי זה עובד" לפריסה בטוחה, עם גרסאות, סביבות ומיגרציות</p></div></div>
 <div class="lbar"><div class="pbar"><i data-bar="ship"></i></div><span data-cnt="ship"></span><button type="button" class="btn ghost" data-openall="ship">פתח את כל ההסברים</button></div>
 <nav class="lt" aria-label="נושאים בהרצאה"><ol class="ltoc"><li><a href="#ship-1" data-j="ship-1">חלק 1: Check</a></li><li><a href="#ship-2" data-j="ship-2">חלק 2: Release</a></li><li><a href="#ship-3" data-j="ship-3">חלק 3: Deploy</a></li></ol></nav>
 <div class="lpre">
@@ -2088,7 +2293,7 @@ const url = process.env.DATABASE_URL</pre>
 <div class="lnav"><a class="btn" href="#db">→ בסיסי נתונים</a><a class="btn primary" href="#run">Kubernetes ←</a></div>
 </div></section><section class="lec" id="run" style="--ac:#3b5bdb"><div class="wrap">
 
-<div class="lh"><div class="num">10</div><div><h2>Running: Kubernetes, Helm ו-GitOps</h2><p class="sub">להריץ את FooTube על הרבה מכונות, מתוך תבניות, כשה-Git הוא מקור האמת</p></div></div>
+<div class="lh"><div class="num">11</div><div><h2>Running: Kubernetes, Helm ו-GitOps</h2><p class="sub">להריץ את FooTube על הרבה מכונות, מתוך תבניות, כשה-Git הוא מקור האמת</p></div></div>
 <div class="lbar"><div class="pbar"><i data-bar="run"></i></div><span data-cnt="run"></span><button type="button" class="btn ghost" data-openall="run">פתח את כל ההסברים</button></div>
 <nav class="lt" aria-label="נושאים בהרצאה"><ol class="ltoc"><li><a href="#run-1" data-j="run-1">חלק 1: הרבה מכונות</a></li><li><a href="#run-2" data-j="run-2">חלק 2: על ה-laptop עם kind</a></li><li><a href="#run-3" data-j="run-3">חלק 3: תבניות עם Helm</a></li><li><a href="#run-4" data-j="run-4">חלק 4: Git deploys (GitOps)</a></li></ol></nav>
 <div class="lpre">
@@ -2212,7 +2417,7 @@ $ helm rollback videos 6 -n footube-prod</pre>
 <div class="lnav"><a class="btn" href="#ship">→ Shipping</a><a class="btn primary" href="#watch">Observability ←</a></div>
 </div></section><section class="lec" id="watch" style="--ac:#b8327a"><div class="wrap">
 
-<div class="lh"><div class="num">11</div><div><h2>Watching: אירועים ו-Observability</h2><p class="sub">Kafka, Prometheus ו-Grafana, OpenTelemetry, Jaeger, Elasticsearch ו-Kibana, תקרית אמיתית, וסוכנים שקוראים את המסכים</p></div></div>
+<div class="lh"><div class="num">12</div><div><h2>Watching: אירועים ו-Observability</h2><p class="sub">Kafka, Prometheus ו-Grafana, OpenTelemetry, Jaeger, Elasticsearch ו-Kibana, תקרית אמיתית, וסוכנים שקוראים את המסכים</p></div></div>
 <div class="lbar"><div class="pbar"><i data-bar="watch"></i></div><span data-cnt="watch"></span><button type="button" class="btn ghost" data-openall="watch">פתח את כל ההסברים</button></div>
 <nav class="lt" aria-label="נושאים בהרצאה"><ol class="ltoc"><li><a href="#watch-1" data-j="watch-1">חלק 1: לשמור כל אירוע עם Kafka</a></li><li><a href="#watch-2" data-j="watch-2">חלק 2: לראות פנימה, Observability</a></li><li><a href="#watch-3" data-j="watch-3">חלק 3: Metrics עם Prometheus ו-Grafana</a></li><li><a href="#watch-4" data-j="watch-4">חלק 4: תקן אחד לשלושת האותות, OpenTelemetry</a></li><li><a href="#watch-5" data-j="watch-5">חלק 5: Traces עם Jaeger</a></li><li><a href="#watch-6" data-j="watch-6">חלק 6: Logs עם Elasticsearch ו-Kibana</a></li><li><a href="#watch-7" data-j="watch-7">חלק 7: התקרית מקצה לקצה, 14 דקות</a></li><li><a href="#watch-8" data-j="watch-8">חלק 8: מי קורא את המסכים ב-3 לפנות בוקר? מפעל תוכנה</a></li></ol></nav>
 <div class="lpre">
@@ -2511,7 +2716,7 @@ $ kubectl logs trending-2 --previous --tail=2
 <div class="lnav"><a class="btn" href="#run">→ Kubernetes</a><a class="btn primary" href="#ai">AI וסוכנים ←</a></div>
 </div></section><section class="lec" id="ai" style="--ac:#6741d9"><div class="wrap">
 
-<div class="lh"><div class="num">12</div><div><h2>AI Engineering: LLMs, סוכנים ו-MCP</h2><p class="sub">צ'אטבוט, פלט מובנה, כלים, סוכן, hooks ו-RAG, הכול על FooTube</p></div></div>
+<div class="lh"><div class="num">13</div><div><h2>AI Engineering: LLMs, סוכנים ו-MCP</h2><p class="sub">צ'אטבוט, פלט מובנה, כלים, סוכן, hooks ו-RAG, הכול על FooTube</p></div></div>
 <div class="lbar"><div class="pbar"><i data-bar="ai"></i></div><span data-cnt="ai"></span><button type="button" class="btn ghost" data-openall="ai">פתח את כל ההסברים</button></div>
 <nav class="lt" aria-label="נושאים בהרצאה"><ol class="ltoc"><li><a href="#ai-1" data-j="ai-1">חלק 1: LLM מבחוץ פנימה</a></li><li><a href="#ai-2" data-j="ai-2">Step 1: צ'אטבוט ב-FooTube</a></li><li><a href="#ai-3" data-j="ai-3">Step 2: פלט מובנה ו"שער בקוד"</a></li><li><a href="#ai-4" data-j="ai-4">Step 3: כלים, MCP וסוכן</a></li><li><a href="#ai-5" data-j="ai-5">Step 4: Hooks, הגבלה ובקרה</a></li><li><a href="#ai-6" data-j="ai-6">Step 6: Embeddings, חיפוש סמנטי ו-RAG</a></li></ol></nav>
 <div class="lpre">
@@ -2727,7 +2932,7 @@ function similarity(a, b) {
 <div class="lnav"><a class="btn" href="#watch">→ Observability</a></div>
 </div></section></main></div>
 
-<footer><div class="wrap"><p>סוכם מתוך 13 קבצי ה-PDF של הרצאות "תכנות מתקדם". חלק מהתרשימים הם המחשה מחודשת של השקפים, ולא העתקה שלהם.</p></div></footer>
+<footer><div class="wrap"><p>סוכם מתוך 14 קבצי ה-PDF של הרצאות "תכנות מתקדם". חלק מהתרשימים הם המחשה מחודשת של השקפים, ולא העתקה שלהם.</p></div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
