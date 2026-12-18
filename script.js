@@ -4,16 +4,46 @@
 new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})
 document.querySelectorAll(".stack td:not([data-l])").forEach(c=>{let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest("table").rows[0].cells[i]?.textContent||""});
 
+const KEY = "ap-progress-v1", LEGACY_LAST = "ap-last-v1";
+function readStoredState() {
+  try {
+    const value = JSON.parse(localStorage.getItem(KEY) || "{}");
+    return value && typeof value === "object" && !Array.isArray(value) ? value : {};
+  } catch (e) { return {}; }
+}
+let stored = readStoredState();
+let done = {};
+for (const [id, value] of Object.entries(stored)) {
+  if (!id.startsWith("$") && (value === 1 || value === true)) done[id] = 1;
+}
+let labs = stored.$labs && typeof stored.$labs === "object" && !Array.isArray(stored.$labs) ? { ...stored.$labs } : {};
+let last = typeof stored.$last === "string" ? stored.$last : null;
+function persist() {
+  const next = { ...stored };
+  for (const topic of document.querySelectorAll(".topic")) {
+    const id = topic.dataset.t;
+    if (done[id]) next[id] = 1; else delete next[id];
+  }
+  next.$last = last;
+  next.$labs = labs;
+  stored = next;
+  try {
+    localStorage.setItem(KEY, JSON.stringify(next));
+    localStorage.removeItem(LEGACY_LAST);
+  } catch (e) {}
+}
+function persistLab(id, value) {
+  labs[id] = value;
+  persist();
+}
+
 {
 document.documentElement.classList.add("js");
-const KEY = "ap-progress-v1", LAST = "ap-last-v1";
-let done = {};
-try { done = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { done = {}; }
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} };
 const secs = [...document.querySelectorAll("section.lec")];
 const ids = secs.map((s) => s.id);
 const topicsOf = (sid) => [...document.querySelectorAll(`#${sid} .topic`)];
 const allTopics = [...document.querySelectorAll(".topic")];
+if (!last) { try { last = localStorage.getItem(LEGACY_LAST); } catch (e) {} }
 const toast = document.createElement("div"); toast.className = "toast"; toast.setAttribute("role", "status"); document.body.appendChild(toast);
 let tt; const say = (m) => { toast.textContent = m; toast.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove("on"), 2200); };
 
@@ -44,7 +74,8 @@ function show(sid, focusId, quiet) {
   secs.forEach((s) => s.classList.toggle("on", s.id === sid));
   document.querySelectorAll(".side a").forEach((a) => (a.dataset.sec === sid ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
   const cur = document.querySelector(`.side a[data-sec="${sid}"]`); if (cur) cur.scrollIntoView({ block: "nearest", inline: "nearest" });
-  try { localStorage.setItem(LAST, sid); } catch (e) {}
+  last = sid;
+  persist();
   const target = focusId && document.getElementById(focusId);
   if (target) target.scrollIntoView({ block: "start" });
   else if (!quiet) document.getElementById("main").scrollIntoView({ block: "start" });
@@ -63,8 +94,8 @@ document.addEventListener("change", (e) => {
   const cb = e.target.closest(".chk input"); if (!cb) return;
   const id = cb.dataset.t;
   if (cb.checked) done[id] = 1; else delete done[id];
-  save(); refresh();
-  const sid = id.split("-")[0], ts = topicsOf(sid);
+  persist(); refresh();
+  const sid = cb.closest("section.lec")?.id, ts = sid ? topicsOf(sid) : [];
   if (cb.checked && ts.every((t) => done[t.dataset.t])) say("כל הכבוד! סיימת את כל הנושאים בהרצאה הזו 🎉");
 });
 document.addEventListener("click", (e) => {
@@ -92,11 +123,11 @@ document.getElementById("contBtn").addEventListener("click", () => {
 const rb = document.getElementById("resetBtn"); let armed = false, rt;
 rb.addEventListener("click", () => {
   if (!armed) { armed = true; rb.textContent = "בטוח? לחצי שוב לאיפוס"; rb.classList.add("danger"); rt = setTimeout(() => { armed = false; rb.textContent = "איפוס התקדמות"; rb.classList.remove("danger"); }, 4000); return; }
-  clearTimeout(rt); armed = false; done = {}; save(); refresh();
+  clearTimeout(rt); armed = false; done = {}; persist(); refresh();
   rb.textContent = "איפוס התקדמות"; rb.classList.remove("danger"); say("ההתקדמות אופסה");
 });
 refresh();
-if (!location.hash) { let last = null; try { last = localStorage.getItem(LAST); } catch (e) {} if (last && ids.includes(last)) { show(last, null, true); } else route(true); }
+if (!location.hash) { if (last && ids.includes(last)) { show(last, null, true); } else route(true); }
 else route(false);
 }
 
@@ -116,22 +147,24 @@ function tabKeys(ta) {
   });
 }
 function presetBar(el, list, onPick) {
-  el.innerHTML = list.map((p, i) => `<button type="button" data-i="${i}" aria-pressed="${i === 0}">${p.name}</button>`).join("");
+  el.innerHTML = list.map((p, i) => `<button type="button" data-preset="${p.id}" aria-pressed="${i === 0}">${p.name}</button>`).join("");
   el.addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
     el.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
-    onPick(+b.dataset.i);
+    onPick(b.dataset.preset);
   });
 }
 
 /* ---------- 1. Specificity ---------- */
 const rules = [
-  { css: "p { color: royalblue; }", sel: "p", color: "royalblue", score: "0-0-0-1", rank: 1, on: true },
-  { css: ".price { color: seagreen; }", sel: ".price", color: "seagreen", score: "0-0-1-0", rank: 2, on: true },
-  { css: "#main-price { color: crimson; }", sel: "#main-price", color: "crimson", score: "0-1-0-0", rank: 3, on: true },
-  { css: 'style="color: darkorange"', inline: true, color: "darkorange", score: "1-0-0-0", rank: 4, on: true },
-  { css: ".price { color: purple !important; }", sel: ".price", color: "purple", imp: true, score: "!important", rank: 5, on: true },
+  { id: "type-p", css: "p { color: royalblue; }", sel: "p", color: "royalblue", score: "0-0-0-1", rank: 1, on: true },
+  { id: "class-price", css: ".price { color: seagreen; }", sel: ".price", color: "seagreen", score: "0-0-1-0", rank: 2, on: true },
+  { id: "id-main-price", css: "#main-price { color: crimson; }", sel: "#main-price", color: "crimson", score: "0-1-0-0", rank: 3, on: true },
+  { id: "inline-main-price", css: 'style="color: darkorange"', inline: true, color: "darkorange", score: "1-0-0-0", rank: 4, on: true },
+  { id: "important-price", css: ".price { color: purple !important; }", sel: ".price", color: "purple", imp: true, score: "!important", rank: 5, on: true },
 ];
+const savedRules = labs.specRules && typeof labs.specRules === "object" ? labs.specRules : {};
+rules.forEach((rule) => { if (typeof savedRules[rule.id] === "boolean") rule.on = savedRules[rule.id]; });
 const why = {
   0: "אין אף כלל: הטקסט מקבל את צבע ברירת המחדל.",
   1: "רק selector של תגית (p) פעיל, אז הוא מנצח.",
@@ -143,7 +176,7 @@ const why = {
 const specStyle = document.createElement("style"); document.head.appendChild(specStyle);
 function drawSpec() {
   $("specRules").innerHTML = rules.map((r, i) =>
-    `<label data-i="${i}"><input type="checkbox" ${r.on ? "checked" : ""}><span>${r.css.replace(/</g, "&lt;")}</span><span class="sc">${r.score}</span></label>`).join("");
+    `<label data-rule="${r.id}"><input type="checkbox" ${r.on ? "checked" : ""}><span>${r.css.replace(/</g, "&lt;")}</span><span class="sc">${r.score}</span></label>`).join("");
   applySpec();
 }
 function applySpec() {
@@ -153,11 +186,15 @@ function applySpec() {
   $("main-price").style.color = inl.on ? inl.color : "";
   const active = rules.filter((r) => r.on);
   const win = active.length ? active.reduce((a, b) => (b.rank > a.rank ? b : a)) : null;
-  document.querySelectorAll("#specRules label").forEach((l) => l.classList.toggle("win", win && rules[l.dataset.i] === win));
+  document.querySelectorAll("#specRules label").forEach((label) => label.classList.toggle("win", win && rules.find((rule) => rule.id === label.dataset.rule) === win));
   $("specWhy").textContent = why[win ? win.rank : 0];
 }
 $("specRules").addEventListener("change", (e) => {
-  const l = e.target.closest("label"); rules[l.dataset.i].on = e.target.checked; applySpec();
+  const label = e.target.closest("label[data-rule]"); if (!label) return;
+  const rule = rules.find((item) => item.id === label.dataset.rule); if (!rule) return;
+  rule.on = e.target.checked;
+  labs.specRules = { ...savedRules, ...Object.fromEntries(rules.map((item) => [item.id, item.on])) };
+  persist(); applySpec();
 });
 drawSpec();
 
@@ -171,7 +208,15 @@ function drawFlex() {
   st.innerHTML = Array.from({ length: n }, (_, i) => `<div>${i + 1}</div>`).join("");
   $("fxCss").textContent = `.container {\n  display: flex;\n  flex-direction: ${d};\n  justify-content: ${jc};   /* main axis */\n  align-items: ${ai};       /* cross axis */\n  flex-wrap: ${wr};\n  gap: ${g}px;\n}`;
 }
-["fx-dir", "fx-jc", "fx-ai", "fx-wr", "fx-gap", "fx-n"].forEach((id) => $(id).addEventListener("input", drawFlex));
+["fx-dir", "fx-jc", "fx-ai", "fx-wr", "fx-gap", "fx-n"].forEach((id) => {
+  const control = $(id), savedValue = labs[id];
+  if (typeof savedValue === "string") {
+    if (control.tagName === "SELECT" && [...control.options].some((option) => option.value === savedValue)) control.value = savedValue;
+    if (control.type === "range" && Number.isFinite(Number(savedValue))) control.value = savedValue;
+  }
+  const eventName = control.type === "range" ? "input" : "change";
+  control.addEventListener(eventName, () => { drawFlex(); persistLab(id, control.value); });
+});
 drawFlex();
 
 /* ---------- 3. HTML editor ---------- */
@@ -180,15 +225,26 @@ const htmlPresets = [
   { name: "DOM ואירועים", id: "h-dom" },
   { name: "Box model", id: "h-box" },
 ];
-let htmlCur = 0;
+let htmlCur = htmlPresets.some((preset) => preset.id === labs.htmlPreset) ? labs.htmlPreset : htmlPresets[0].id;
 const htmlTa = $("htmlCode");
 const runHtml = () => { $("htmlFrame").srcdoc = htmlTa.value; };
-function loadHtml(i) { htmlCur = i; htmlTa.value = txt(htmlPresets[i].id); runHtml(); }
-presetBar($("htmlPresets"), htmlPresets, loadHtml);
-htmlTa.addEventListener("input", debounce(runHtml, 350));
+function loadHtml(presetId, restore = false) {
+  const preset = htmlPresets.find((item) => item.id === presetId) || htmlPresets[0];
+  htmlCur = preset.id;
+  if (!restore) {
+    labs.htmlPreset = preset.id;
+    delete labs.htmlCode;
+    persist();
+  }
+  $("htmlPresets").querySelectorAll("button").forEach((button) => button.setAttribute("aria-pressed", button.dataset.preset === preset.id));
+  htmlTa.value = restore && labs.htmlPreset === preset.id && typeof labs.htmlCode === "string" ? labs.htmlCode : txt(preset.id);
+  runHtml();
+}
+presetBar($("htmlPresets"), htmlPresets, (presetId) => loadHtml(presetId));
+htmlTa.addEventListener("input", () => { persistLab("htmlCode", htmlTa.value); debounce(runHtml, 350)(); });
 $("htmlReset").addEventListener("click", () => loadHtml(htmlCur));
 tabKeys(htmlTa);
-loadHtml(0);
+loadHtml(htmlCur, true);
 
 /* ---------- 4. React ---------- */
 const reactPresets = [
@@ -200,7 +256,7 @@ const reactPresets = [
   { name: "מערך תלויות", id: "r-deps", task: "לחצו על קטגוריות ועל הלייק, והשוו את ה-console. נסו לשנות ל-[category, likes] ואז ל-[]." },
   { name: "רינדור מותנה", id: "r-cond", task: "התחברו, סמנו לייק אחד, ואז התנתקו והתחברו שוב: ה-state של הכפתורים התאפס, כי הם עברו unmount." },
 ];
-let reactCur = 0, root = null;
+let reactCur = reactPresets.some((preset) => preset.id === labs.reactPreset) ? labs.reactPreset : reactPresets[0].id, root = null;
 const reactTa = $("reactCode"), logEl = $("reactLog");
 function log(...a) {
   logEl.textContent += a.map((x) => (typeof x === "string" ? x : JSON.stringify(x))).join(" ") + "\n";
@@ -229,11 +285,23 @@ function runReact() {
     root.render(h("pre", { className: "err" }, "שגיאה:\n" + e.message));
   }
 }
-function loadReact(i) { reactCur = i; reactTa.value = txt(reactPresets[i].id); $("reactTask").textContent = reactPresets[i].task; runReact(); }
-presetBar($("reactPresets"), reactPresets, loadReact);
-reactTa.addEventListener("input", debounce(runReact, 500));
+function loadReact(presetId, restore = false) {
+  const preset = reactPresets.find((item) => item.id === presetId) || reactPresets[0];
+  reactCur = preset.id;
+  if (!restore) {
+    labs.reactPreset = preset.id;
+    delete labs.reactCode;
+    persist();
+  }
+  $("reactPresets").querySelectorAll("button").forEach((button) => button.setAttribute("aria-pressed", button.dataset.preset === preset.id));
+  reactTa.value = restore && labs.reactPreset === preset.id && typeof labs.reactCode === "string" ? labs.reactCode : txt(preset.id);
+  $("reactTask").textContent = preset.task;
+  runReact();
+}
+presetBar($("reactPresets"), reactPresets, (presetId) => loadReact(presetId));
+reactTa.addEventListener("input", () => { persistLab("reactCode", reactTa.value); debounce(runReact, 500)(); });
 $("reactReset").addEventListener("click", () => loadReact(reactCur));
 $("logClear").addEventListener("click", () => { logEl.textContent = ""; });
 tabKeys(reactTa);
-loadReact(0);
+loadReact(reactCur, true);
 }
